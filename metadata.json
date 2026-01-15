@@ -1,0 +1,7 @@
+{
+  "name": "SmartHome AI Hub",
+  "description": "An advanced IoT Smart Home Automation dashboard featuring real-time monitoring, AI-driven automation, energy analytics, and detailed hardware documentation for college projects.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

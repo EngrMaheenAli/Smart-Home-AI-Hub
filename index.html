@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Habitat | Intelligence for Living</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-main: 'Inter', system-ui, sans-serif;
+            --font-display: 'Outfit', sans-serif;
+            --teal-primary: #14b8a6;
+            --bg-base: #000000;
+        }
+        
+        body { 
+            font-family: var(--font-main); 
+            background-color: var(--bg-base);
+            color: #F8FAFC;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            margin: 0;
+            line-height: 1.6;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        h1, h2, h3, h4, .font-display { 
+            font-family: var(--font-display); 
+            letter-spacing: -0.03em;
+            text-wrap: balance;
+        }
+
+        /* Fluid Typography */
+        .text-hero { font-size: clamp(1.8rem, 8vw, 4rem); line-height: 1.1; font-weight: 800; }
+        .text-section { font-size: clamp(1.1rem, 4vw, 1.8rem); line-height: 1.3; font-weight: 700; }
+
+        .flux-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background: radial-gradient(circle at 10% 10%, rgba(20, 184, 166, 0.04) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 90%, rgba(56, 189, 248, 0.03) 0%, transparent 40%),
+                        #000000;
+        }
+
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0.02;
+            background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+        }
+
+        .hyper-glass {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @keyframes radar {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        .presence-radar::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 1px solid var(--teal-primary);
+            border-radius: 50%;
+            animation: radar 2.5s infinite ease-out;
+            opacity: 0;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            height: 6px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            background: #2DD4BF;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 4px solid #000;
+            box-shadow: 0 0 15px rgba(45, 212, 191, 0.4);
+        }
+
+        /* Prevent overscroll bounce on mobile */
+        html, body {
+            overscroll-behavior-y: none;
+        }
+
+        /* Responsive spacing adjustments */
+        @media (max-width: 640px) {
+            .container-px { padding-left: 1.25rem; padding-right: 1.25rem; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.36.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div class="grain"></div>
+    <div class="flux-bg"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
